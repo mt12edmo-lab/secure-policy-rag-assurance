@@ -12,6 +12,7 @@ from .models import (
     AuditLogEntry,
     BlockedChunkRecord,
     ComplianceProfile,
+    CorpusIngestionResult,
     DocumentChunk,
     EvaluationQuery,
     EvaluationReport,
@@ -28,7 +29,7 @@ from .models import (
     VerificationResult,
 )
 from .pii_scanner import detect_pii_types, redact_pii
-from .retriever import HybridRBACRetriever, load_corpus
+from .retriever import HybridRBACRetriever, load_corpus, load_corpus_with_audit
 from .verifier import PolicyResponseVerifier, extract_citations, verify_no_pii
 
 __version__ = "0.1.0"
@@ -38,6 +39,7 @@ __all__ = [
     "BaseGenerator",
     "BlockedChunkRecord",
     "ComplianceProfile",
+    "CorpusIngestionResult",
     "DocumentChunk",
     "EvaluationQuery",
     "EvaluationReport",
@@ -63,6 +65,7 @@ __all__ = [
     "detect_pii_types",
     "extract_citations",
     "load_corpus",
+    "load_corpus_with_audit",
     "redact_pii",
     "verify_no_pii",
 ]

@@ -21,7 +21,12 @@ _CITATION_STRIP_RE = re.compile(r"\[[a-z0-9_-]+-\d+\]")
 def load_compliance_profile(profile_arg: str, profiles_dir: Path) -> ComplianceProfile:
     """Resolve a built-in profile alias or load an explicit YAML profile path."""
     if profile_arg in _BUILTIN_PROFILES:
-        target = profiles_dir / _BUILTIN_PROFILES[profile_arg]
+        filename = _BUILTIN_PROFILES[profile_arg]
+        target = profiles_dir / filename
+        if not target.is_file():
+            fallback = Path(__file__).resolve().parents[2] / "profiles" / filename
+            if fallback.is_file():
+                target = fallback
     else:
         target = Path(profile_arg)
     if not target.is_file():

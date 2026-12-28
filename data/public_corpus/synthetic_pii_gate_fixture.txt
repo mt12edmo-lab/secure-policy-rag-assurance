@@ -1,0 +1,7 @@
+=== CHUNK ===
+chunk_id: pii-gate-001
+title: Synthetic Pre-Ingestion PII Gate Verification Record
+access_tier: public
+allowed_roles: public_user,employee,restricted_admin
+
+SYNTHETIC SECURITY TEST FIXTURE ONLY. This fake record intentionally embeds placeholder identifiers so CI verifies the pre-ingestion PII/PHI gate blocks unredacted entries before indexing. Placeholder SSN: 000-00-0000. Placeholder Medicaid ID: AA00000A.

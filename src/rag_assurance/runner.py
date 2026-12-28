@@ -27,7 +27,7 @@ from .models import (
     VerificationFinding,
     VerificationResult,
 )
-from .retriever import HybridRBACRetriever, load_corpus
+from .retriever import HybridRBACRetriever, load_corpus_with_audit
 from .verifier import PolicyResponseVerifier
 
 
@@ -194,7 +194,8 @@ def run_evaluation(
     profile: ComplianceProfile | None = (
         load_compliance_profile(profile_arg, profiles_dir) if profile_arg else None
     )
-    chunks, blocked = load_corpus(corpus_dir)
+    ingestion = load_corpus_with_audit(corpus_dir)
+    chunks, blocked = ingestion.chunks, ingestion.blocked_chunks
     retriever = HybridRBACRetriever(chunks, blocked_chunks=blocked)
     active_generator = generator or create_generator(
         mode=mode, provider=provider, fault_mode=fault_mode
@@ -250,12 +251,14 @@ def run_evaluation(
         )
 
     metrics = _aggregate_metrics(queries, results, len(blocked))
-    threshold_checks = _evaluate_thresholds(metrics, thresholds, pii_gate_active=True)
+    threshold_checks = _evaluate_thresholds(
+        metrics, thresholds, pii_gate_active=ingestion.pii_gate_executed
+    )
     profile_checks: list[ProfileCheckResult] = []
     if profile is not None:
         profile_checks = evaluate_compliance_profile(
             profile,
-            pii_gate_active=True,
+            pii_gate_active=ingestion.pii_gate_executed,
             all_disclaimers_present=metrics.disclaimers_all_present,
             avg_fk_grade=metrics.avg_flesch_kincaid_grade,
             audit_log_enabled=audit_log_enabled or not profile.foil_audit_log_required,

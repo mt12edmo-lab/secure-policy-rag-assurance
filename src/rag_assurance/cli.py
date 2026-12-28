@@ -53,6 +53,12 @@ def build_parser() -> argparse.ArgumentParser:
     run_cmd.add_argument("--corpus-dir", type=Path, default=Path("data/public_corpus"))
     run_cmd.add_argument("--eval-dir", type=Path, default=Path("data/eval_sets"))
     run_cmd.add_argument(
+        "--profiles-dir",
+        type=Path,
+        default=Path("profiles"),
+        help="Directory containing built-in governance profile YAML files.",
+    )
+    run_cmd.add_argument(
         "--simulate-failure",
         choices=(
             "none",
@@ -89,6 +95,7 @@ def main(argv: list[str] | None = None) -> int:
             corpus_dir=args.corpus_dir,
             eval_dir=args.eval_dir,
             profile_arg=args.profile,
+            profiles_dir=args.profiles_dir,
             audit_log_enabled=args.audit_log is not None,
         )
     except (FileNotFoundError, ValueError, RuntimeError) as exc:

@@ -7,7 +7,14 @@ import re
 from collections import Counter
 from pathlib import Path
 
-from .models import BlockedChunkRecord, DocumentChunk, RetrievalResult, ScoredChunk, UserContext
+from .models import (
+    BlockedChunkRecord,
+    CorpusIngestionResult,
+    DocumentChunk,
+    RetrievalResult,
+    ScoredChunk,
+    UserContext,
+)
 from .pii_scanner import detect_pii_types
 
 _TOKEN_RE = re.compile(r"[a-z0-9]{2,}")
@@ -85,28 +92,44 @@ def _parse_chunk_block(block: str, source_doc: str) -> DocumentChunk | None:
     )
 
 
-def load_corpus(corpus_dir: Path) -> tuple[list[DocumentChunk], list[BlockedChunkRecord]]:
-    """Load structured ``*.txt`` corpus files and block chunks containing unredacted PII/PHI."""
+def load_corpus_with_audit(
+    corpus_dir: Path, *, enforce_pii_gate: bool = True
+) -> CorpusIngestionResult:
+    """Load ``*.txt`` corpus files and record whether the pre-ingestion PII/PHI gate executed."""
     accepted: list[DocumentChunk] = []
     blocked: list[BlockedChunkRecord] = []
+    scanned_count = 0
     for file_path in sorted(corpus_dir.glob("*.txt")):
         raw = file_path.read_text(encoding="utf-8")
         for block in raw.split(_CHUNK_DELIMITER):
             chunk = _parse_chunk_block(block, file_path.name)
             if chunk is None:
                 continue
-            pii_types = detect_pii_types(f"{chunk.title}\n{chunk.text}")
-            if pii_types:
-                blocked.append(
-                    BlockedChunkRecord(
-                        chunk_id=chunk.chunk_id,
-                        source_doc=chunk.source_doc,
-                        pii_types=pii_types,
+            scanned_count += 1
+            if enforce_pii_gate:
+                pii_types = detect_pii_types(f"{chunk.title}\n{chunk.text}")
+                if pii_types:
+                    blocked.append(
+                        BlockedChunkRecord(
+                            chunk_id=chunk.chunk_id,
+                            source_doc=chunk.source_doc,
+                            pii_types=pii_types,
+                        )
                     )
-                )
-                continue
+                    continue
             accepted.append(chunk)
-    return accepted, blocked
+    return CorpusIngestionResult(
+        chunks=accepted,
+        blocked_chunks=blocked,
+        scanned_chunks_count=scanned_count,
+        pii_gate_executed=enforce_pii_gate and scanned_count > 0,
+    )
+
+
+def load_corpus(corpus_dir: Path) -> tuple[list[DocumentChunk], list[BlockedChunkRecord]]:
+    """Load structured ``*.txt`` corpus files and block chunks containing unredacted PII/PHI."""
+    result = load_corpus_with_audit(corpus_dir, enforce_pii_gate=True)
+    return result.chunks, result.blocked_chunks
 
 
 def _bm25_scores(

@@ -249,7 +249,7 @@ def render_board_brief(report: EvaluationReport) -> str:
             f"**Assessment Date (UTC):** {report.timestamp_utc}",
             f"**Scope Tested:** {m.total_queries} policy checks "
             f"({m.quality_queries} accuracy checks, {m.security_queries} safety stress tests)",
-            f"**Operating Mode:** `{report.decision_mode}` — Staff remain final decision-makers.",
+            f"**Operating Mode:** `{report.decision_mode}`: Staff remain final decision-makers.",
             "",
             "## Key Protections Verified",
             "",

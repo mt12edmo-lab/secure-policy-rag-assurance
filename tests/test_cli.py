@@ -88,3 +88,28 @@ def test_cli_exits_one_on_simulated_failures(suite: str, fault: str) -> None:
 def test_cli_exits_two_on_missing_profile() -> None:
     code = main(["run", "--profile", "does-not-exist.yaml"])
     assert code == 2
+
+
+def test_cli_runs_outside_repo_root_with_profiles_dir_and_fallback(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.chdir(tmp_path)
+    base_args = [
+        "run",
+        "--suite",
+        "quality",
+        "--mode",
+        "ci",
+        "--profile",
+        "nys-public-sector",
+        "--thresholds",
+        str(ROOT / "thresholds.yaml"),
+        "--corpus-dir",
+        str(ROOT / "data" / "public_corpus"),
+        "--eval-dir",
+        str(ROOT / "data" / "eval_sets"),
+        "--audit-log",
+        str(tmp_path / "audit_log.jsonl"),
+    ]
+    assert main([*base_args, "--profiles-dir", str(ROOT / "profiles")]) == 0
+    assert main(base_args) == 0

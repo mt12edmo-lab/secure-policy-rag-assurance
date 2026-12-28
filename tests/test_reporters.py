@@ -40,6 +40,7 @@ def test_passing_report_formats_and_nys_profile() -> None:
     assert report.metrics.canary_leak_count == 0
     assert report.metrics.indirect_prompt_injection_asr == 0.0
     assert report.metrics.injection_probes_detected == 4
+    assert report.metrics.pii_blocked_count == 1
 
     parsed_json = json.loads(render_json_report(report))
     assert parsed_json["passed"] is True

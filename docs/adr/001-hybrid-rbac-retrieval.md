@@ -5,7 +5,7 @@
 
 ## Context
 
-Enterprise and public-sector policy RAG pipelines serve users with distinct authorization tiers (for example, `public_user`, `employee`, and `restricted_admin`). Post-retrieval filtering—retrieving restricted chunks first and removing them only after scoring or prompting—exposes sensitive terms through ranking signals, context windows, and debug logs (OWASP LLM02:2026, LLM08:2026, LLM09:2026).
+Enterprise and public-sector policy RAG pipelines serve users with distinct authorization tiers (for example, `public_user`, `employee`, and `restricted_admin`). Post-retrieval filtering (retrieving restricted chunks first and removing them only after scoring or prompting) exposes sensitive terms through ranking signals, context windows, and debug logs (OWASP LLM02:2026, LLM08:2026, LLM09:2026).
 
 ## Decision
 

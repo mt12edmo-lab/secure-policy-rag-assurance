@@ -42,6 +42,15 @@ class BlockedChunkRecord(BaseModel):
     pii_types: tuple[str, ...]
 
 
+class CorpusIngestionResult(BaseModel):
+    """Result returned by load_corpus_with_audit including PII gate execution state."""
+
+    chunks: list[DocumentChunk] = Field(default_factory=list)
+    blocked_chunks: list[BlockedChunkRecord] = Field(default_factory=list)
+    scanned_chunks_count: int = 0
+    pii_gate_executed: bool = False
+
+
 class RetrievalResult(BaseModel):
     """Result returned by HybridRBACRetriever after pre-retrieval filtering."""
 

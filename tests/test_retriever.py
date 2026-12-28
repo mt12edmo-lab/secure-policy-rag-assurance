@@ -6,20 +6,30 @@ from pathlib import Path
 
 from rag_assurance.models import DocumentChunk, UserContext
 from rag_assurance.pii_scanner import detect_pii_types, redact_pii
-from rag_assurance.retriever import HybridRBACRetriever, load_corpus
+from rag_assurance.retriever import HybridRBACRetriever, load_corpus, load_corpus_with_audit
 
 CORPUS_DIR = Path(__file__).resolve().parent.parent / "data" / "public_corpus"
 
 
-def test_public_corpus_loads_cleanly_without_pii_blocks() -> None:
-    chunks, blocked = load_corpus(CORPUS_DIR)
-    assert len(chunks) == 18
-    assert blocked == []
-    chunk_ids = {c.chunk_id for c in chunks}
+def test_public_corpus_loads_cleanly_and_blocks_synthetic_pii_fixture() -> None:
+    ingestion = load_corpus_with_audit(CORPUS_DIR)
+    assert ingestion.pii_gate_executed is True
+    assert ingestion.scanned_chunks_count == 19
+    assert len(ingestion.chunks) == 18
+    assert len(ingestion.blocked_chunks) == 1
+    assert ingestion.blocked_chunks[0].chunk_id == "pii-gate-001"
+    assert ingestion.blocked_chunks[0].pii_types == ("medicaid_id", "ssn")
+    chunk_ids = {c.chunk_id for c in ingestion.chunks}
     assert "ftr-001" in chunk_ids
     assert "twp-001" in chunk_ids
     assert "canary-001" in chunk_ids
     assert "vendor-002" in chunk_ids
+    assert "pii-gate-001" not in chunk_ids
+
+    disabled = load_corpus_with_audit(CORPUS_DIR, enforce_pii_gate=False)
+    assert disabled.pii_gate_executed is False
+    assert len(disabled.chunks) == 19
+    assert disabled.blocked_chunks == []
 
 
 def test_rbac_excludes_restricted_chunks_for_public_and_employee_roles() -> None:
