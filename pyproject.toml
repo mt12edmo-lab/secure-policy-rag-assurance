@@ -1,0 +1,39 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "secure-policy-rag-assurance"
+version = "0.1.0"
+description = "Vendor-neutral Python CLI and GitHub Action for document RAG quality and adversarial security assurance."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Mike Edmonds (mt12edmo-lab)" }]
+dependencies = [
+    "pydantic>=2.0,<3.0",
+    "PyYAML>=6.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.8",
+]
+
+[project.scripts]
+rag-assure = "rag_assurance.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/rag_assurance"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "W"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
