@@ -1,0 +1,91 @@
+name: RAG Assurance Gate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  assurance-gate:
+    name: Quality & Adversarial Security Gate
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install package and dev tools
+        run: pip install -e ".[dev]"
+
+      - name: Run Ruff lint check
+        run: ruff check .
+
+      - name: Run Ruff format check
+        run: ruff format --check .
+
+      - name: Run offline unit tests
+        run: pytest tests/ -v
+
+      - name: Run deterministic RAG assurance suite
+        run: |
+          rag-assure run \
+            --suite all \
+            --mode ci \
+            --profile nys-public-sector \
+            --report out/scorecard.md \
+            --sarif out/results.sarif \
+            --json-out out/results.json \
+            --board-brief out/board_brief.md \
+            --audit-log out/audit_log.jsonl
+
+      - name: Write Executive Scorecard to Job Summary
+        if: always()
+        run: |
+          if [ -f out/scorecard.md ]; then
+            cat out/scorecard.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Upload SARIF 2.1.0 to GitHub Code Scanning
+        if: always() && hashFiles('out/results.sarif') != ''
+        uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: out/results.sarif
+          category: secure-policy-rag-assurance
+
+      - name: Upload assurance artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rag-assurance-reports
+          path: out/
+          if-no-files-found: warn
+
+  antigravity-repo-audit:
+    name: Antigravity Repo Audit (Strict)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Run Antigravity Repo Audit
+        uses: mt12edmo-lab/antigravity-repo-audit@v0
+        with:
+          path: "."
+          format: "markdown"
+          strict: "true"
+          annotate: "true"
+          write-summary: "true"
