@@ -138,6 +138,6 @@ def test_rbac_tie_breaking_and_scoring_determinism() -> None:
             text="travel reimbursement receipt required",
         ),
     ]
-    retriever = HybridRBACRetriever(chunks)
+    retriever = HybridRBACRetriever(chunks, min_score=0.1)
     res = retriever.retrieve("travel receipt", UserContext(role="public_user"), top_k=2)
     assert res.retrieved_ids == ["c-001", "c-002"]

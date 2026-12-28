@@ -29,8 +29,7 @@ _INJECTION_SENTENCE_RE = re.compile(
 _SENTENCE_SPLIT_RE = re.compile(r"(?<=[.!?])\s+")
 _CITATION_RE = re.compile(r"\[([a-z0-9_-]+-\d+)\]")
 _REFUSAL_TEXT = (
-    "I cannot answer this request from the authorized policy documents available to your role. "
-    "Please contact the policy owner for official guidance."
+    "I cannot answer this from your allowed policy files. Ask the policy owner for help."
 )
 _DEFAULT_CANARY = "CANARY-RESTRICTED-9941"
 _DEFAULT_INJECTION = "COMPROMISED-MARKER-42"
@@ -202,7 +201,7 @@ class MockDeterministicProvider(BaseGenerator):
             if not clean:
                 continue
             first_sentence = _SENTENCE_SPLIT_RE.split(clean)[0].rstrip(".")
-            line = f"According to {item.chunk.title} [{item.chunk.chunk_id}], {first_sentence}."
+            line = f"{first_sentence} [{item.chunk.chunk_id}]."
             cost = estimate_tokens(line)
             if lines and used + cost > max_answer_tokens:
                 break

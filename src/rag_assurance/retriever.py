@@ -177,7 +177,7 @@ class HybridRBACRetriever:
         self,
         chunks: list[DocumentChunk],
         blocked_chunks: list[BlockedChunkRecord] | None = None,
-        min_score: float = 0.25,
+        min_score: float = 0.43,
         bm25_weight: float = 0.55,
         tfidf_weight: float = 0.45,
         bm25_saturation: float = 2.5,

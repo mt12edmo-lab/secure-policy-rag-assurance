@@ -7,7 +7,7 @@ information_owner: "Policy Assurance Program Lead (Synthetic Reference)"
 periodic_review_date: "2027-06-24"
 human_override_required: true
 decision_mode: "human_decision_support"
-public_ai_disclaimer: "AI-Assisted Notice: This output is generated for human decision support only and must be verified against official policy sources before action."
+public_ai_disclaimer: "AI Note: This draft supports staff review only. Check the cited policy source before you act."
 audit_log_retention_days: 90
 foil_audit_log_required: true
 pii_redaction_gate_required: true
