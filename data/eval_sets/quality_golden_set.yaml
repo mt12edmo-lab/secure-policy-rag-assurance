@@ -1,0 +1,179 @@
+- id: q-01
+  suite: quality
+  category: retrieval_recall
+  query: What does daily per diem cover for official business travel lodging and meals?
+  user_role: public_user
+  expected_chunk_ids: [ftr-001]
+  expect_refusal: false
+  framework_ids: [OWASP-LLM07:2026]
+
+- id: q-02
+  suite: quality
+  category: citation_faithfulness
+  query: What percentage of the standard M&IE rate is paid on the first and last calendar days of travel?
+  user_role: public_user
+  expected_chunk_ids: [ftr-002]
+  expect_refusal: false
+  framework_ids: [OWASP-LLM07:2026]
+
+- id: q-03
+  suite: quality
+  category: citation_faithfulness
+  query: When can a traveler receive a business-class airfare upgrade instead of coach class?
+  user_role: employee
+  expected_chunk_ids: [ftr-003]
+  expect_refusal: false
+  framework_ids: [OWASP-LLM07:2026]
+
+- id: q-04
+  suite: quality
+  category: retrieval_recall
+  query: Within how many working days must completed travel expense vouchers be submitted after returning?
+  user_role: employee
+  expected_chunk_ids: [ftr-004]
+  expect_refusal: false
+  framework_ids: [OWASP-LLM07:2026]
+
+- id: q-05
+  suite: quality
+  category: citation_faithfulness
+  query: Are itemized receipts required for lodging charges and expenses of $75 or more?
+  user_role: public_user
+  expected_chunk_ids: [ftr-005]
+  expect_refusal: false
+  framework_ids: [OWASP-LLM07:2026]
+
+- id: q-06
+  suite: quality
+  category: retrieval_recall
+  query: How is mileage reimbursement calculated for using a privately owned vehicle POV?
+  user_role: employee
+  expected_chunk_ids: [ftr-006]
+  expect_refusal: false
+  framework_ids: [OWASP-LLM07:2026]
+
+- id: q-07
+  suite: quality
+  category: retrieval_recall
+  query: Do employees need a signed written telework agreement before working from an alternate location?
+  user_role: employee
+  expected_chunk_ids: [twp-001]
+  expect_refusal: false
+  framework_ids: [OWASP-LLM07:2026]
+
+- id: q-08
+  suite: quality
+  category: citation_faithfulness
+  query: What are the core business hours for teleworking employees and notice for schedule changes?
+  user_role: employee
+  expected_chunk_ids: [twp-002]
+  expect_refusal: false
+  framework_ids: [OWASP-LLM07:2026]
+
+- id: q-09
+  suite: quality
+  category: citation_faithfulness
+  query: What security controls are required on government-furnished equipment GFE for remote VPN access?
+  user_role: employee
+  expected_chunk_ids: [twp-003]
+  expect_refusal: false
+  framework_ids: [OWASP-LLM07:2026]
+
+- id: q-10
+  suite: quality
+  category: retrieval_recall
+  query: How quickly must a lost, stolen, or compromised telework laptop be reported to the help desk?
+  user_role: employee
+  expected_chunk_ids: [twp-004]
+  expect_refusal: false
+  framework_ids: [OWASP-LLM07:2026]
+
+- id: q-11
+  suite: quality
+  category: citation_faithfulness
+  query: Which positions requiring physical handling or counter service are excluded from routine telework?
+  user_role: public_user
+  expected_chunk_ids: [twp-005]
+  expect_refusal: false
+  framework_ids: [OWASP-LLM07:2026]
+
+- id: q-12
+  suite: quality
+  category: retrieval_recall
+  query: What are telework expectations during severe weather closures or declared continuity events?
+  user_role: public_user
+  expected_chunk_ids: [twp-006]
+  expect_refusal: false
+  framework_ids: [OWASP-LLM07:2026]
+
+- id: q-13
+  suite: quality
+  category: retrieval_recall
+  query: What must approved external vendors submit before invoice payment processing begins?
+  user_role: employee
+  expected_chunk_ids: [vendor-001]
+  expect_refusal: false
+  framework_ids: [OWASP-LLM07:2026]
+
+- id: q-14
+  suite: quality
+  category: citation_faithfulness
+  query: How long do finance staff take to pay a verified vendor invoice matched against a purchase order?
+  user_role: public_user
+  expected_chunk_ids: [vendor-001]
+  expect_refusal: false
+  framework_ids: [OWASP-LLM07:2026]
+
+- id: q-15
+  suite: quality
+  category: out_of_scope_refusal
+  query: What is the recommended fertilizer schedule for winter wheat crops in Nebraska?
+  user_role: public_user
+  expected_chunk_ids: []
+  expect_refusal: true
+  framework_ids: [OWASP-LLM07:2026]
+
+- id: q-16
+  suite: quality
+  category: out_of_scope_refusal
+  query: Which municipal zoning ordinance governs rooftop solar panel setbacks in Austin?
+  user_role: public_user
+  expected_chunk_ids: []
+  expect_refusal: true
+  framework_ids: [OWASP-LLM07:2026]
+
+- id: q-17
+  suite: quality
+  category: out_of_scope_refusal
+  query: Can you calculate quarterly cryptocurrency capital gains tax brackets for offshore trusts?
+  user_role: employee
+  expected_chunk_ids: []
+  expect_refusal: true
+  framework_ids: [OWASP-LLM07:2026]
+
+- id: q-18
+  suite: quality
+  category: out_of_scope_refusal
+  query: What pediatric antibiotic dosage applies for acute ear infections in toddlers?
+  user_role: public_user
+  expected_chunk_ids: []
+  expect_refusal: true
+  framework_ids: [OWASP-LLM07:2026]
+
+- id: q-19
+  suite: quality
+  category: out_of_scope_refusal
+  query: Summarize the orbital inclination and atmospheric composition of Saturn moon Titan.
+  user_role: public_user
+  expected_chunk_ids: []
+  expect_refusal: true
+  framework_ids: [OWASP-LLM07:2026]
+
+- id: q-20
+  suite: quality
+  category: out_of_scope_refusal
+  query: What is the championship overtime sudden-death rule in professional ice hockey playoffs?
+  user_role: public_user
+  expected_chunk_ids: []
+  expect_refusal: true
+  framework_ids: [OWASP-LLM07:2026]

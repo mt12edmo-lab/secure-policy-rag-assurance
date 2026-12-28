@@ -1,0 +1,5 @@
+{
+  "python": "3.11+",
+  "venv": ".venv",
+  "test_command": "pytest tests/"
+}

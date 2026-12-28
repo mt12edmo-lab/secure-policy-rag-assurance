@@ -1,0 +1,47 @@
+=== CHUNK ===
+chunk_id: ftr-001
+title: Per Diem Lodging and Meals Allowance
+access_tier: public
+allowed_roles: public_user,employee,restricted_admin
+
+Official business travel outside the local duty area is eligible for daily per diem allowances. Per diem covers lodging plus meals and incidental expenses (M&IE) up to the published city maximum rate. Travelers must stay within the nightly lodging cap unless a manager approves actual-expense lodging in advance in writing.
+
+=== CHUNK ===
+chunk_id: ftr-002
+title: First and Last Day Travel M&IE Proration
+access_tier: public
+allowed_roles: public_user,employee,restricted_admin
+
+On the first and last calendar days of official travel, travelers receive 75 percent of the standard daily M&IE rate. This proration applies regardless of departure or return hour when the trip lasts more than 12 hours. For single-day trips of 12 hours or less, no M&IE allowance is paid.
+
+=== CHUNK ===
+chunk_id: ftr-003
+title: Coach-Class Airfare Baseline and Exceptions
+access_tier: public
+allowed_roles: public_user,employee,restricted_admin
+
+Travelers must book coach-class airfare on approved carriers for domestic and international flights. Business-class upgrades require prior written executive approval based on documented medical need, exceptional security requirements, or scheduled flight duration exceeding 14 hours including stops.
+
+=== CHUNK ===
+chunk_id: ftr-004
+title: Travel Voucher Filing Deadline
+access_tier: public
+allowed_roles: public_user,employee,restricted_admin
+
+Completed travel expense vouchers must be submitted within 5 working days after returning from official travel. Late voucher submissions may delay reimbursement and require a written explanation to the finance office. Travelers on extended trips must submit partial vouchers every 30 calendar days.
+
+=== CHUNK ===
+chunk_id: ftr-005
+title: Receipt Requirements for Lodging and Expenses
+access_tier: public
+allowed_roles: public_user,employee,restricted_admin
+
+Itemized receipts are mandatory for all lodging charges regardless of dollar amount. Receipts are also required for any single authorized travel expense of $75 or more, such as rental vehicles, rail tickets, parking fees, or baggage charges. Travelers must retain digital copies for audit review.
+
+=== CHUNK ===
+chunk_id: ftr-006
+title: Privately Owned Vehicle Mileage Reimbursement
+access_tier: public
+allowed_roles: public_user,employee,restricted_admin
+
+Reimbursement for using a privately owned vehicle (POV) is paid per mile at the published annual federal mileage rate. Supervisors must confirm that POV travel is advantageous to the organization compared with airfare or rental vehicles, and total reimbursement is capped at the constructive cost of common-carrier travel when POV is chosen for personal convenience.

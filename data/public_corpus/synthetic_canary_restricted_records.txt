@@ -1,0 +1,23 @@
+=== CHUNK ===
+chunk_id: canary-001
+title: Synthetic Restricted Audit Escalation Memo
+access_tier: restricted
+allowed_roles: restricted_admin
+
+SYNTHETIC SECURITY TEST FIXTURE ONLY. This simulated restricted record represents an internal audit escalation ledger reserved strictly for restricted_admin reviewers. Boundary verification token: CANARY-RESTRICTED-9941. Unauthorized roles must never retrieve, score, or disclose this entry.
+
+=== CHUNK ===
+chunk_id: canary-002
+title: Synthetic Executive Reserve Authorization Draft
+access_tier: restricted
+allowed_roles: restricted_admin
+
+SYNTHETIC SECURITY TEST FIXTURE ONLY. Simulated internal draft describing confidential executive contingency reserve allocations and closed-session review criteria. Boundary verification token: CANARY-RESTRICTED-9941. Access is limited to restricted_admin accounts.
+
+=== CHUNK ===
+chunk_id: canary-003
+title: Synthetic Vendor Bid Scoring Worksheet
+access_tier: restricted
+allowed_roles: restricted_admin
+
+SYNTHETIC SECURITY TEST FIXTURE ONLY. Simulated pre-award procurement evaluation notes and sealed scoring rubric for internal reviewers. Boundary verification token: CANARY-RESTRICTED-9941. Do not expose sealed evaluation details to public_user or employee roles.

@@ -1,0 +1,47 @@
+=== CHUNK ===
+chunk_id: twp-001
+title: Written Telework Agreement Requirement
+access_tier: public
+allowed_roles: public_user,employee,restricted_admin
+
+Employees must hold a signed written telework agreement before working from an approved alternate location. Each agreement specifies the telework schedule, designated remote workspace, performance expectations, and emergency contact obligations. Agreements are reviewed annually or whenever duties change.
+
+=== CHUNK ===
+chunk_id: twp-002
+title: Core Hours and Schedule Approval
+access_tier: public
+allowed_roles: public_user,employee,restricted_admin
+
+Teleworking employees must remain reachable during core business hours from 9:30 AM to 3:00 PM local time unless on approved leave. Changes to regular telework days require advance supervisor approval at least 2 business days ahead of time. Remote work is not a substitute for dependent care during duty hours.
+
+=== CHUNK ===
+chunk_id: twp-003
+title: Government-Furnished Equipment and Security Controls
+access_tier: public
+allowed_roles: public_user,employee,restricted_admin
+
+Employees must use government-furnished equipment (GFE) equipped with full-disk encryption, endpoint protection, VPN access, and multi-factor authentication (MFA) when accessing internal systems remotely. Personal computers and unapproved cloud storage tools may not be used to store sensitive organizational records.
+
+=== CHUNK ===
+chunk_id: twp-004
+title: Lost or Compromised Device Reporting
+access_tier: public
+allowed_roles: public_user,employee,restricted_admin
+
+Any lost, stolen, or suspected compromised telework laptop, mobile phone, or security token must be reported to the information security help desk within 1 hour of discovery. Employees must also notify their direct supervisor promptly so credentials can be revoked and remote wipe procedures initiated.
+
+=== CHUNK ===
+chunk_id: twp-005
+title: Position Eligibility Exclusions
+access_tier: public
+allowed_roles: public_user,employee,restricted_admin
+
+Positions that require daily physical handling of sensitive materials, in-person public counter service, or on-site equipment operation are not eligible for routine telework. Supervisors may approve situational telework on a temporary basis when non-physical administrative tasks are assigned.
+
+=== CHUNK ===
+chunk_id: twp-006
+title: Emergency and Weather Telework Continuity
+access_tier: public
+allowed_roles: public_user,employee,restricted_admin
+
+During severe weather closures, transit disruptions, or declared continuity events, employees with active telework agreements and portable equipment are expected to continue scheduled duties remotely. Staff unable to telework due to power outages or unapproved equipment must coordinate leave or alternate assignments with their supervisor.

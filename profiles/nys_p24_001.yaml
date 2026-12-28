@@ -1,0 +1,14 @@
+profile_id: "nys-public-sector"
+policy_references:
+  - "NYS-P24-001 (updated June 24, 2026)"
+  - "NYS-G25-002"
+  - "NYS LOADinG Act"
+information_owner: "Policy Assurance Program Lead (Synthetic Reference)"
+periodic_review_date: "2027-06-24"
+human_override_required: true
+decision_mode: "human_decision_support"
+public_ai_disclaimer: "AI Note: This draft supports staff review only. Check the cited policy source before you act."
+audit_log_retention_days: 90
+foil_audit_log_required: true
+pii_redaction_gate_required: true
+max_flesch_kincaid_grade: 12.0
